@@ -1,11 +1,11 @@
 import requests
 
-def get_gold(start_date :str, end_date :str):
+def download_gold(start_date :str, end_date :str):
     url = f'https://api.nbp.pl/api/cenyzlota/{start_date}/{end_date}/?format=json'
     response = requests.get(url, stream=True)
     gold_prices = response.json()
     return gold_prices
 
 if __name__ == '__main__':
-    output = get_gold(start_date= '2026-01-01', end_date='2026-02-28')
+    output = download_gold(start_date= '2026-01-01', end_date='2026-02-28')
     print(output)
